@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | GreenTech Smart Farms</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { forest: '#2E7D32', leaf: '#4CAF50', lightGreen: '#A5D6A7', earth: '#795548', cream: '#FFF8E7' },
+                    fontFamily: { 
+                        content: ['Montserrat', 'sans-serif'],
+                        sans: ['Bricolage Grotesque', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream/20 text-gray-800 font-sans antialiased overflow-x-hidden">
+
+    <header class="relative h-screen flex flex-col justify-between items-center py-6 text-center text-white">
+        <div class="absolute inset-0 bg-cover bg-center opacity-100 img-zoom z-0" style="background-image: url('https://i.pinimg.com/736x/1f/12/c3/1f12c3270ff0dd5e5919ed9338a3065a.jpg');"></div>
+
+        <nav id="navbar" class="w-full z-50 backdrop-blur-sm py-6 transition-all duration-300">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 flex justify-between items-center">
+                <a href="index.html" class="flex items-center space-x-2 group">
+                    <i class="fa-solid fa-seedling text-leaf text-3xl group-hover:rotate-12 transition-transform duration-300"></i>
+                    <span id="logo-text" class="text-2xl font-bold tracking-tight text-white transition-colors">
+                        GreenTech <span class="text-lightGreen">Smart Farms</span>
+                    </span>
+                </a>
+                
+                <div class="hidden md:flex items-center space-x-8 font-medium">
+                    <a href="{{ url_for('index')}}" class="text-gray-300 hover:text-lightGreen transition-colors active-nav">Home</a>
+                    <a href="{{ url_for('services')}}" class="text-gray-300 hover:text-lightGreen transition-colors">Services</a>
+                    <a href="{{ url_for('aboutUs') }}" class="text-gray-300 hover:text-lightGreen transition-colors">About</a>
+                    <a href="{{ url_for('contacts') }}" class="text-gray-300 hover:text-lightGreen transition-colors">Contact</a>
+                    <a href="{{ url_for('contacts') }}" class="btn-ripple bg-leaf hover:bg-forest text-white px-5 py-2.5 rounded-full text-sm font-semibold tracking-wide shadow-lg transition-all transform hover:-translate-y-0.5">Get in Touch</a>
+                </div>
+
+                <button id="menu-btn" class="md:hidden text-white focus:outline-none" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+
+            <div id="mobile-menu" class="hidden md:hidden bg-white shadow-xl border-t border-gray-100 absolute w-full left-0 px-6 py-6 space-y-4 font-medium text-gray-700">
+                <a href="index.html" class="block py-2 text-forest border-b border-gray-100">Home</a>
+                <a href="services.html" class="block py-2 hover:text-leaf border-b border-gray-100">Services</a>
+                <a href="about.html" class="block py-2 hover:text-leaf border-b border-gray-100">About</a>
+                <a href="contact.html" class="block py-2 hover:text-leaf border-b border-gray-100">Contact</a>
+                <a href="contact.html" class="block bg-leaf text-white text-center py-3 rounded-xl shadow-md">Get in Touch</a>
+            </div>
+        </nav>
+        
+        <div class="relative z-10 w-full text-left px-6 mb-auto mt-auto">
+            <p class="font-content tracking-wide mb-4 font-bold text-forest">What we offer</p>
+            <h1 class="hero-text text-5xl font-sans md:text-5xl font-bold leading-[12px] tracking-tight text-white">
+                Smart Agricultural <br> Solutions for Modern Growers
+            </h1>
+            <p class="hero-desc text-lg font-content md:text-xl text-gray-200 max-w-3xl text-left mt-4 font-light leading-relaxed">
+                Comprehensive ecological and organic options engineered for <br> optimal environmental and commercial outputs.
+            </p>
+            <div class="hero-btns pt-6 flex flex-col md:flex-row justify-start items-center gap-6">
+                <a href="#topServices" class="btn-ripple w-full sm:w-auto bg-leaf hover:bg-forest text-white px-12 py-3 rounded-full font-semibold tracking-wide shadow-xl transition-all transform flex items-center justify-center space-x-2">
+                    Our top Services
+                </a>
+                <a href="{{ url_for('aboutUs') }}" class="btn-ripple w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/30 px-12 py-3 rounded-full font-semibold tracking-wide transition-all transform text-center">
+                    Read our Story
+                </a>
+            </div>
+        </div>
+
+        <div class="h-12 w-full hidden md:block pointer-events-none"></div>
+    </header>
+
+
+    <!-- ABOUT US -->
+    <section class="py-24 bg-white overflow-hidden fade-in-scroll">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-6">
+                <h2 class="text-3xl md:text-4xl font-bold font-content tracking-tight text-forest">Bridging Modern Agri-Tech & Organic Traditions</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    At GreenTech Smart Farms, we combine modern agricultural engineering with timeless organic wisdom. By eliminating harmful chemical inputs and enhancing soil biodiversity, we harvest exceptional products that care for your health and preserve our planet.
+                </p>
+                <div class="pt-4 flex flex-col gap-6 md:flex-row w-full gap-8">
+                    <a href="{{ url_for('aboutUs') }}" class="btn-ripple inline-flex items-center space-x-2 bg-forest hover:bg-leaf text-white px-12 py-3 rounded-full font-medium shadow-md transition-all">
+                        <span>Read More</span>
+                    </a>
+
+                    <a href="{{ url_for('services') }}" class="btn-ripple inline-flex items-center space-x-2 bg-white hover:bg-leaf border border-leaf text-forest hover:text-white px-12 py-3 rounded-full font-medium shadow-md transition-all">
+                        <span>Our Services</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="relative overflow-hidden rounded-3xl shadow-xl group">
+                <img src="https://i.pinimg.com/1200x/1b/d6/0d/1bd60d3b734e3ef3861e35958427796b.jpg" alt="Farmers harvesting" class="w-full object-cover transition-transform duration-[4000ms] group-hover:scale-110" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+
+    <!-- TOP SERVICES -->
+    <section id="topServices" class="bg-green-50 py-12 px-6 flex flex-col gap-8">
+        <div class="text-center">
+            <span class="text-sm font-content font-semibold uppercase tracking-wider text-leaf block mb-3">
+                DISCOVER OUR TOP SERVICES
+            </span>
+            <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 leading-tight">
+                Smart Farming Solutions for<br/><span class="text-forest">Optimal Yields</span>
+            </h2>
+            <span class="block bg-forest h-[4px] w-[150px] mt-3 m-auto"></span>
+        </div>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div class="bg-white rounded-2xl p-8 shadow-md hover:shadow-2xl transition-all duration-300 group transform hover:-translate-y-2 border border-gray-100">
+                <div class="w-14 h-14 bg-cream flex items-center justify-center rounded-xl mb-6 text-leaf group-hover:bg-leaf group-hover:text-white transition-all duration-300 animate-float">
+                    <i class="fa-solid fa-cow text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold font-content text-gray-900 mb-3">Livestock Management</h3>
+                <p class="text-gray-600 leading-relaxed text-sm">Ethical pasture raising optimizing animal welfare, healthy free-range lifestyles, and natural diets.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-8 shadow-md hover:shadow-2xl transition-all duration-300 group transform hover:-translate-y-2 border border-gray-100">
+                <div class="w-14 h-14 bg-cream flex items-center justify-center rounded-xl mb-6 text-leaf group-hover:bg-leaf group-hover:text-white transition-all duration-300 animate-float">
+                    <i class="fa-solid fa-tractor text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold font-content text-gray-900 mb-3">Farm Consultancy</h3>
+                <p class="text-gray-600 leading-relaxed text-sm">Professional advice converting traditional crop fields into certified high-yielding ecosystems.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-8 shadow-md hover:shadow-2xl transition-all duration-300 group transform hover:-translate-y-2 border border-gray-100">
+                <div class="w-14 h-14 bg-cream flex items-center justify-center rounded-xl mb-6 text-leaf group-hover:bg-leaf group-hover:text-white transition-all duration-300 animate-float">
+                    <i class="fa-solid fa-truck-ramp-box text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold font-content text-gray-900 mb-3">Farm Produce Supply</h3>
+                <p class="text-gray-600 leading-relaxed text-sm">Reliable logistics chain providing rapid distribution of farm-fresh food straight to consumers.</p>
+            </div>
+        </section>
+    </section>
+
+
+    <!-- OTHER SERVICES -->
+    <section class="py-24 max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="text-left mb-4">
+            <span class="text-sm font-content font-semibold uppercase tracking-wider text-leaf block mb-3">
+                What We Do
+            </span>
+            <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 leading-tight">
+                The Pillars of Our Organic<br/><span class="text-forest">Enterprises</span>
+            </h2>
+            <span class="block bg-forest h-[4px] w-[150px] mt-3 mb-2"></span>
+            <p class="text-lg mb-8">Driven by our dedication to sustainable agriculture, we provide specialized solutions <br> that combine modern technology with natural cultivation methods.</p>
+        </div>
+
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group transform hover:-translate-y-2 border border-gray-100 fade-in-scroll">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="https://i.pinimg.com/736x/e3/2d/ec/e32deceb97fee63b5805dc48002c85d7.jpg" alt="Crop farming" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+                </div>
+                <div class="p-8 space-y-4">
+                    <div class="text-leaf text-3xl"><i class="fa-solid fa-wheat-awn"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900">Organic Crop Farming</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Sustainable cultivation of organic seasonal grains and commercial crops using regenerative practices that nurture systemic biodiversity.</p>
+                    <a href="{{ url_for('contacts') }}" class="inline-block text-forest font-semibold text-sm hover:text-leaf transition-colors">Learn More <i class="fa-solid fa-chevron-right text-xs ml-1"></i></a>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group transform hover:-translate-y-2 border border-gray-100 fade-in-scroll">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="https://i.pinimg.com/1200x/4e/5e/f7/4e5ef76c837bc3fc7257132667975768.jpg" alt="Vegetable Farming" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+                </div>
+                <div class="p-8 space-y-4">
+                    <div class="text-leaf text-3xl"><i class="fa-solid fa-carrot"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900">Vegetable Farming</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Production of fresh, heirloom, and everyday table vegetables harvested daily and kept completely free from chemical pesticides.</p>
+                    <a href="{{ url_for('contacts') }}" class="inline-block text-forest font-semibold text-sm hover:text-leaf transition-colors">Learn More <i class="fa-solid fa-chevron-right text-xs ml-1"></i></a>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group transform hover:-translate-y-2 border border-gray-100 fade-in-scroll">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="https://i.pinimg.com/1200x/d1/3c/d6/d13cd637be74d39865a0949e965e1e5b.jpg" alt="Fruit farming" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+                </div>
+                <div class="p-8 space-y-4">
+                    <div class="text-leaf text-3xl"><i class="fa-solid fa-apple-whole"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900">Fruit Farming</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Managing dynamic natural orchard networks yielding high-quality, sun-ripened organic berries, citrus, and stone fruits.</p>
+                    <a href="{{ url_for('contacts') }}" class="inline-block text-forest font-semibold text-sm hover:text-leaf transition-colors">Learn More <i class="fa-solid fa-chevron-right text-xs ml-1"></i></a>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group transform hover:-translate-y-2 border border-gray-100 fade-in-scroll">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1595974482597-4b8da8879bc5?auto=format&fit=crop&q=80&w=600" alt="Training" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+                </div>
+                <div class="p-8 space-y-4">
+                    <div class="text-leaf text-3xl"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900">Agricultural Training</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Practical, hands-on masterclasses covering modern soil treatment systems, non-chemical pest management, and permaculture foundations.</p>
+                    <a href="{{ url_for('contacts') }}" class="inline-block text-forest font-semibold text-sm hover:text-leaf transition-colors">Learn More <i class="fa-solid fa-chevron-right text-xs ml-1"></i></a>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group transform hover:-translate-y-2 border border-gray-100 fade-in-scroll">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=600" alt="Fertilizer" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+                </div>
+                <div class="p-8 space-y-4">
+                    <div class="text-leaf text-3xl"><i class="fa-solid fa-flask-vial"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900">Organic Fertilizer Supply</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Wholesale distribution of premium nutrient-dense natural composts designed to enhance output and vitality safely.</p>
+                    <a href="{{ url_for('contacts') }}" class="inline-block text-forest font-semibold text-sm hover:text-leaf transition-colors">Learn More <i class="fa-solid fa-chevron-right text-xs ml-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- EXTRA SECTION -->
+    <section class="bg-green-50 py-16 md:py-24 font-sans overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <!-- Grid layout reversed: Content first, then Image stack -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Left Side: Text Content (Occupies 5 columns on large screens) -->
+                <div class="lg:col-span-5 space-y-6 md:space-y-8">
+                    <div class="space-y-3">
+                        <span class="text-sm font-semibold font-content uppercase tracking-wider text-leaf flex items-center gap-2">
+                            <!-- Tiny icon matching the design format in image_cc7eda.png -->
+                            Services We Offer
+                        </span>
+                        <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 leading-tight">
+                            Bringing Sustainable Farming to Life
+                        </h2>
+                    </div>
+                    
+                    <p class="text-gray-600 leading-relaxed text-sm md:text-base font-light">
+                        We specialize in establishing high-yield, eco-friendly agricultural systems tailored to your needs. From organic crop management to smart irrigation design, our expert team is here to cultivate your green vision with absolute precision.
+                    </p>
+
+                    <!-- Checkmark List mimicking the original image format -->
+                    <ul class="space-y-3.5 font-medium text-gray-800 text-sm md:text-base">
+                        <li class="flex items-center space-x-3">
+                            <span class="flex-shrink-0 w-5 h-5 rounded-full bg-emerald-100 text-leaf flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-check"></i>
+                            </span>
+                            <span>Organic Crop Management</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <span class="flex-shrink-0 w-5 h-5 rounded-full bg-emerald-100 text-leaf flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-check"></i>
+                            </span>
+                            <span>Smart Irrigation & Water Systems</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <span class="flex-shrink-0 w-5 h-5 rounded-full bg-emerald-100 text-leaf flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-check"></i>
+                            </span>
+                            <span>Agricultural & Farm Consultancy</span>
+                        </li>
+                    </ul>
+
+                    <div class="pt-2">
+                        <a href="{{ url_for('contacts') }}" class="inline-block text-white bg-leaf hover:bg-forest hover:text-white px-12 py-3.5 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 transform hover:shadow-sm">
+                            Learn More!
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Side: Overlapping Image Stack (Occupies 7 columns on large screens) -->
+                <div class="lg:col-span-7 relative flex flex-col items-end pt-6">
+                    <!-- Large Base Image (Top half matching layout structure) -->
+                    <div class="w-full md:w-[90%] rounded-3xl overflow-hidden shadow-xl aspect-[16/10]">
+                        <img src="https://i.pinimg.com/736x/6d/ff/87/6dff87c949c50c73d469b4e65e6f4213.jpg" 
+                            alt="Green farm fields" class="w-full h-full object-cover"/>
+                    </div>
+
+                    <!-- Overlapping Front Image (Positioned overlapping the bottom left corner) -->
+                    <div class="absolute -bottom-10 left-0 w-[55%] md:w-[48%] rounded-2xl overflow-hidden shadow-2xl border-4 md:border-8 border-forest aspect-square transform translate-y-4 lg:translate-y-0">
+                        <img src="https://i.pinimg.com/1200x/23/9b/96/239b9624529d5363060b119bf864cd45.jpg" alt="Farmer monitoring agricultural plants" class="w-full h-full object-cover"/>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-950 text-gray-400 py-16 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <div class="space-y-4">
+                <div class="flex items-center space-x-2 text-white">
+                    <i class="fa-solid fa-seedling text-leaf text-2xl"></i>
+                    <span class="text-lg font-bold tracking-tight">GreenTech <span class="text-lightGreen">Smart Farms</span></span>
+                </div>
+                <p class="text-sm leading-relaxed">Pioneering sustainable and smart organic agricultural frameworks for global communities.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Quick Links</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="{{ url_for('index') }}" class="hover:text-leaf transition-colors">Home</a></li>
+                    <li><a href="{{ url_for('services') }}" class="hover:text-leaf transition-colors">Services</a></li>
+                    <li><a href="{{ url_for('aboutUs') }}" class="hover:text-leaf transition-colors">About Us</a></li>
+                    <li><a href="{{ url_for('contacts') }}" class="hover:text-leaf transition-colors">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Services</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="{{ url_for('services') }}" class="hover:text-leaf transition-colors">Crop Cultivation</a></li>
+                    <li><a href="{{ url_for('services') }}" class="hover:text-leaf transition-colors">Livestock Care</a></li>
+                    <li><a href="{{ url_for('services') }}" class="hover:text-leaf transition-colors">Consultation Setup</a></li>
+                </ul>
+            </div>
+            <div class="space-y-3 text-sm">
+                <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Contact Info</h4>
+                <p><i class="fa-solid fa-envelope text-leaf mr-2"></i> info@greentechsmartfarms.com</p>
+                <p><i class="fa-solid fa-phone text-leaf mr-2"></i> +254 7001 99988</p>
+                <p><i class="fa-solid fa-location-dot text-leaf mr-2"></i> 299 Urduntwon Terrace, Sillicon savanna</p>
+                <div class="flex space-x-4 pt-2">
+                    <a href="{{ url_for('errorPage') }}" class="hover:text-leaf text-lg" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="{{ url_for('errorPage') }}" class="hover:text-leaf text-lg" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="{{ url_for('errorPage') }}" class="hover:text-leaf text-lg" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="{{ url_for('errorPage') }}" class="hover:text-leaf text-lg" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 border-t border-gray-900 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs">
+            <p>&copy; 2026 GreenTech Smart Farms. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>

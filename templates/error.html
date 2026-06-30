@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found | GreenTech Smart Farms</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        leaf: '#10B981', // Replace with your exact vibrant emerald/green hex
+                        forest: '#047857', // Replace with your exact dark forest green hex
+                        lightGreen: '#34D399',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#FCFBF7] font-sans min-h-screen flex items-center justify-center px-6 py-12">
+
+    <div class="max-w-2xl w-full text-center space-y-8 flex flex-col md:flex-row justify-between gap-8 items-center">
+        
+        <!-- Illustration Container -->
+        <div class="relative w-full max-w-md aspect-square rounded-3xl overflow-hidden shadow-md bg-emerald-50/50 p-4 border border-emerald-100/50">
+            <!-- Glassmorphic Accent Badge -->
+            <div class="absolute top-6 left-6 z-10 bg-white/70 backdrop-blur-md border border-white/40 px-4 py-2 rounded-2xl shadow-sm">
+                <span class="text-xs font-bold tracking-widest uppercase text-forest flex items-center gap-1.5">
+                    <i class="fa-solid fa-triangle-exclamation text-leaf"></i> Error Code 404
+                </span>
+            </div>
+
+            <!-- Relevant Green-Themed Aesthetic Image (Planting/Farming) -->
+            <img 
+                src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&q=80&w=600" 
+                alt="Lost in the field illustration" 
+                class="w-full h-full object-cover rounded-2xl mix-blend-multiply opacity-90"
+            />
+        </div>
+
+        <!-- Text Content Block -->
+        <div class="flex flex-col gap-4">
+            <div class="space-y-3 max-w-lg">
+                <h1 class="text-4xl md:text-5xl font-black text-gray-900 tracking-tight">
+                    Off the <span class="text-leaf">Beaten Path</span>
+                </h1>
+                <p class="text-gray-500 font-light text-base md:text-lg leading-relaxed">
+                    The page you are looking for might have been uprooted, had its name changed, or is temporarily unavailable. Let's get you back to familiar soil.
+                </p>
+            </div>
+
+            <!-- Action Button -->
+            <div class="w-full sm:w-auto">
+                <a href="/" class="inline-flex items-center justify-center space-x-3 bg-leaf hover:bg-forest text-white px-8 py-4 rounded-full font-semibold tracking-wide shadow-xl hover:shadow-emerald-900/10 transition-all duration-300 transform hover:-translate-y-0.5 group w-full sm:w-auto">
+                    <i class="fa-solid fa-house text-sm group-hover:-translate-x-0.5 transition-transform"></i>
+                    <span>Back to Homepage</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
